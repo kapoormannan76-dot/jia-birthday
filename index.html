@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jia Ji 🥰</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffe6f2,#fff);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:420px;
+padding:20px;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:#ff4d94;
+color:white;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(255,0,128,.3);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#content{
+display:none;
+animation:fade 1s;
+}
+
+img{
+width:250px;
+max-width:100%;
+border-radius:25px;
+margin:20px 0;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+border:6px solid white;
+}
+
+h1{
+color:#ff2e7a;
+margin-bottom:10px;
+}
+
+#typewriter{
+font-size:20px;
+font-weight:bold;
+color:#444;
+min-height:70px;
+}
+
+.final{
+font-size:22px;
+margin-top:20px;
+color:#ff2e7a;
+font-weight:bold;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.05);
+}
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+canvas{
+position:fixed;
+left:0;
+top:0;
+pointer-events:none;
+}
+
+@media(max-width:500px){
+img{
+width:220px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="container">
+
+<button id="openBtn">🎁 Open Surprise</button>
+
+<div id="content">
+
+<h1>Happy Birthday Jia Ji 🥰</h1>
+
+<div id="typewriter"></div>
+
+<img src="22388.png" alt="Jia Ji">
+
+<h2 style="color:#ff4d94">
+❤️ Stay Healthy and Blessed ❤️
+</h2>
+
+<div class="final">
+You deserve all the happiness in the world 💖<br><br>
+Forever Smile... Forever Shine ✨
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+const message="💌 Dear Jia Ji,\nWishing you endless happiness, lots of love, beautiful smiles and all your dreams come true.\nMay God always bless you.\nHappy Birthday Princess ❤️";
+
+let i=0;
+
+function type(){
+if(i<message.length){
+document.getElementById("typewriter").innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,50);
+}
+}
+
+document.getElementById("openBtn").onclick=function(){
+
+this.style.display="none";
+
+document.getElementById("content").style.display="block";
+
+document.getElementById("music").play();
+
+type();
+
+createHearts();
+
+confetti();
+
+}
+
+function createHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"💖":"💕";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+
+},300);
+
+}
+
+// Confetti
+
+const canvas=document.getElementById("canvas");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function Piece(){
+
+this.x=Math.random()*canvas.width;
+
+this.y=Math.random()*canvas.height-canvas.height;
+
+this.r=Math.random()*6+4;
+
+this.d=Math.random()*40;
+
+this.color=`hsl(${Math.random()*360},100%,70%)`;
+
+this.tilt=Math.random()*10-10;
+
+this.speed=Math.random()*3+2;
+
+}
+
+for(let i=0;i<180;i++){
+
+pieces.push(new Piece());
+
+}
+
+function confetti(){
+
+setInterval(draw,20);
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.fillStyle=p.color;
+
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fill();
+
+p.y+=p.speed;
+
+if(p.y>canvas.height){
+
+p.y=-10;
+
+p.x=Math.random()*canvas.width;
+
+}
+
+});
+
+}
+
+window.onresize=()=>{
+
+canvas.width=innerWidth;
+
+canvas.height=innerHeight;
+
+}
+
+</script>
+
+</body>
+</html>
